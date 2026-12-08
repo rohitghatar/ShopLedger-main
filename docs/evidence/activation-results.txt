@@ -1,0 +1,8 @@
+ShopLedger workshop activation verification
+Node.js: v24.22.1
+npm: 11.19.1
+Git: git version 2.51.0.windows.1
+Python: Python 3.12.7
+OS: Microsoft Windows NT 10.0.19045.0
+PowerShell: 7.7.0
+Project commands run in: D:\Shop Ledger\ShopLedger-main

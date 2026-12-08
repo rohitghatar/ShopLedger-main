@@ -1,0 +1,188 @@
+{
+  "orderIds": [
+    3,
+    2,
+    1
+  ],
+  "januaryIds": [
+    2
+  ],
+  "settlement": {
+    "status": 201,
+    "body": {
+      "ok": true,
+      "settlement": {
+        "id": 1,
+        "customerId": 1,
+        "customerName": "Workshop Customer",
+        "date": "09/12/2026",
+        "amount": 50,
+        "mode": "cash",
+        "note": "Khata settlement"
+      },
+      "customer": {
+        "id": 1,
+        "name": "Workshop Customer",
+        "phone": "",
+        "type": "Retail",
+        "openingBalance": 100,
+        "totalBilled": 900,
+        "totalSettled": 70,
+        "creditLimit": 10000,
+        "balance": 930
+      }
+    }
+  },
+  "invalidSettlement": 400,
+  "exactStockOrder": {
+    "status": 201,
+    "body": {
+      "id": 4,
+      "date": "09/12/2026",
+      "customer": "Workshop Customer",
+      "customerId": 1,
+      "paymentMode": "khata",
+      "status": "completed",
+      "items": [
+        {
+          "id": 4,
+          "sku": "LAST",
+          "name": "Last sellable unit",
+          "hsn": "1006",
+          "price": 100,
+          "qty": 1
+        }
+      ],
+      "coupon": "",
+      "subtotal": 100,
+      "discount": 0,
+      "tax": 5,
+      "total": 105
+    }
+  },
+  "cancellation": {
+    "status": 200,
+    "body": {
+      "id": 4,
+      "date": "09/12/2026",
+      "customer": "Workshop Customer",
+      "customerId": 1,
+      "paymentMode": "khata",
+      "status": "cancelled",
+      "items": [
+        {
+          "id": 4,
+          "sku": "LAST",
+          "name": "Last sellable unit",
+          "hsn": "1006",
+          "price": 100,
+          "qty": 1
+        }
+      ],
+      "coupon": "",
+      "subtotal": 100,
+      "discount": 0,
+      "tax": 5,
+      "total": 105,
+      "cancelledAt": "09/12/2026",
+      "cancelReason": "Cancelled from order desk"
+    }
+  },
+  "secondCancellationStatus": 400,
+  "invoiceHasMismatch": false,
+  "mixedTotal": 976.5,
+  "capTotal": 2183,
+  "capDiscount": 150,
+  "reconciliation": {
+    "totalChecked": 5,
+    "mismatchCount": 0,
+    "totalDelta": 0,
+    "rows": [
+      {
+        "orderId": 1,
+        "date": "31/12/2025",
+        "customer": "Year end",
+        "coupon": "",
+        "ledgerSubtotal": 100,
+        "ledgerDiscount": 0,
+        "ledgerTax": 5,
+        "ledgerTotal": 105,
+        "invoiceDiscount": 0,
+        "invoiceTax": 5,
+        "invoiceTotal": 105,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 2,
+        "date": "01/01/2026",
+        "customer": "New year",
+        "coupon": "",
+        "ledgerSubtotal": 100,
+        "ledgerDiscount": 0,
+        "ledgerTax": 5,
+        "ledgerTotal": 105,
+        "invoiceDiscount": 0,
+        "invoiceTax": 5,
+        "invoiceTotal": 105,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 3,
+        "date": "15/02/2026",
+        "customer": "February",
+        "coupon": "",
+        "ledgerSubtotal": 100,
+        "ledgerDiscount": 0,
+        "ledgerTax": 5,
+        "ledgerTotal": 105,
+        "invoiceDiscount": 0,
+        "invoiceTax": 5,
+        "invoiceTotal": 105,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 5,
+        "date": "09/12/2026",
+        "customer": "Mixed GST verification",
+        "coupon": "SAVE10",
+        "ledgerSubtotal": 1000,
+        "ledgerDiscount": 100,
+        "ledgerTax": 76.5,
+        "ledgerTotal": 976.5,
+        "invoiceDiscount": 100,
+        "invoiceTax": 76.5,
+        "invoiceTotal": 976.5,
+        "delta": 0,
+        "matched": true
+      },
+      {
+        "orderId": 6,
+        "date": "09/12/2026",
+        "customer": "Coupon cap verification",
+        "coupon": "SAVE10",
+        "ledgerSubtotal": 2000,
+        "ledgerDiscount": 150,
+        "ledgerTax": 333,
+        "ledgerTotal": 2183,
+        "invoiceDiscount": 150,
+        "invoiceTax": 333,
+        "invoiceTotal": 2183,
+        "delta": 0,
+        "matched": true
+      }
+    ]
+  },
+  "lastUnitStock": {
+    "id": 4,
+    "sku": "LAST",
+    "name": "Last sellable unit",
+    "category": "Staples",
+    "hsn": "1006",
+    "price": 100,
+    "stock": 3,
+    "reserved": 2
+  }
+}

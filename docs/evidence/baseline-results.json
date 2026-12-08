@@ -1,0 +1,140 @@
+{
+  "orderIds": [
+    1,
+    3,
+    2
+  ],
+  "januaryIds": [
+    3,
+    2
+  ],
+  "settlement": {
+    "status": 201,
+    "body": {
+      "ok": true,
+      "settlement": {
+        "id": 1,
+        "customerId": 1,
+        "customerName": "Workshop Customer",
+        "date": "09/12/2026",
+        "amount": 50,
+        "mode": "cash",
+        "note": "Khata settlement"
+      },
+      "customer": {
+        "id": 1,
+        "name": "Workshop Customer",
+        "phone": "",
+        "type": "Retail",
+        "openingBalance": 100,
+        "totalBilled": 900,
+        "totalSettled": "2050",
+        "creditLimit": 10000,
+        "balance": -1050
+      }
+    }
+  },
+  "invalidSettlement": 201,
+  "exactStockOrder": {
+    "status": 409,
+    "body": {
+      "error": "Last sellable unit is out of stock (1 sellable available)"
+    }
+  },
+  "invoiceHasMismatch": true,
+  "mixedTotal": 976.5,
+  "capTotal": 2183,
+  "capDiscount": 150,
+  "reconciliation": {
+    "totalChecked": 5,
+    "mismatchCount": 5,
+    "totalDelta": 183.5,
+    "rows": [
+      {
+        "orderId": 1,
+        "date": "31/12/2025",
+        "customer": "Year end",
+        "coupon": "",
+        "ledgerSubtotal": 100,
+        "ledgerDiscount": 0,
+        "ledgerTax": 5,
+        "ledgerTotal": 105,
+        "invoiceDiscount": 0,
+        "invoiceTax": 18,
+        "invoiceTotal": 118,
+        "delta": 13,
+        "matched": false
+      },
+      {
+        "orderId": 2,
+        "date": "01/01/2026",
+        "customer": "New year",
+        "coupon": "",
+        "ledgerSubtotal": 100,
+        "ledgerDiscount": 0,
+        "ledgerTax": 5,
+        "ledgerTotal": 105,
+        "invoiceDiscount": 0,
+        "invoiceTax": 18,
+        "invoiceTotal": 118,
+        "delta": 13,
+        "matched": false
+      },
+      {
+        "orderId": 3,
+        "date": "15/02/2026",
+        "customer": "February",
+        "coupon": "",
+        "ledgerSubtotal": 100,
+        "ledgerDiscount": 0,
+        "ledgerTax": 5,
+        "ledgerTotal": 105,
+        "invoiceDiscount": 0,
+        "invoiceTax": 18,
+        "invoiceTotal": 118,
+        "delta": 13,
+        "matched": false
+      },
+      {
+        "orderId": 4,
+        "date": "09/12/2026",
+        "customer": "Mixed GST verification",
+        "coupon": "SAVE10",
+        "ledgerSubtotal": 1000,
+        "ledgerDiscount": 100,
+        "ledgerTax": 76.5,
+        "ledgerTotal": 976.5,
+        "invoiceDiscount": 118,
+        "invoiceTax": 180,
+        "invoiceTotal": 1062,
+        "delta": 85.5,
+        "matched": false
+      },
+      {
+        "orderId": 5,
+        "date": "09/12/2026",
+        "customer": "Coupon cap verification",
+        "coupon": "SAVE10",
+        "ledgerSubtotal": 2000,
+        "ledgerDiscount": 150,
+        "ledgerTax": 333,
+        "ledgerTotal": 2183,
+        "invoiceDiscount": 236,
+        "invoiceTax": 360,
+        "invoiceTotal": 2124,
+        "delta": -59,
+        "matched": false
+      }
+    ]
+  },
+  "lastUnitStock": {
+    "id": 4,
+    "sku": "LAST",
+    "name": "Last sellable unit",
+    "category": "Staples",
+    "hsn": "1006",
+    "price": 100,
+    "stock": 3,
+    "reserved": 2
+  }
+}

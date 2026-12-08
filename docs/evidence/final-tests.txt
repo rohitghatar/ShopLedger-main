@@ -1,0 +1,31 @@
+
+> shopledger@0.8.4 test
+> node --test
+
+✔ sellable stock excludes wholesale holds and clamps at zero (0.6495ms)
+✔ exact sellable stock can be purchased (0.7715ms)
+✔ insufficient/unknown stock is rejected and smaller orders pass (0.1501ms)
+✔ cancellation restores physical stock once and reverses Khata (1.5313ms)
+✔ last unit can be committed and restored without touching reservations (0.1738ms)
+✔ missing cancellation does not mutate the database (0.1739ms)
+✔ mixed HSN slabs use 5%, 12%, and 18% (0.8887ms)
+✔ SAVE10 is capped at 150 before tax (0.7021ms)
+✔ expired and below-minimum coupons do not discount (0.1751ms)
+✔ invoice agrees with checkout for coupon, rate, and rounding variations (0.6076ms)
+✔ already correct: 18 percent item without a coupon (0.1508ms)
+✔ newest first sorts chronologically across years (2.1543ms)
+✔ ISO and display date keys compare chronologically (0.2248ms)
+✔ settlement input strings accumulate numerically (0.8742ms)
+✔ status/search filters and listing preserve stored order array (0.3195ms)
+✔ numeric settlements and Khata debit/reversal already work (0.2089ms)
+✔ invalid settlements leave all state unchanged (0.3742ms)
+✔ missing totals default to zero and repeated decimals stay monetary (0.1185ms)
+✔ mixed date formats filter inclusively and fiscal years remain correct (0.1775ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.958

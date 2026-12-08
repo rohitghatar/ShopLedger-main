@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="840" viewBox="0 0 1360 840">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#64748b"/></marker></defs>
+<rect width="1360" height="840" fill="#f8fafc"/>
+<g font-family="Arial" fill="#0f172a"><text x="30" y="40" font-size="26" font-weight="bold">ShopLedger architecture after repair</text><text x="30" y="74" font-size="16">Arrows show grouped calls; each box lists exact module dependencies. Orange highlights workshop ticket modules.</text></g>
+<path d="M340 155H420" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M575 200V240H220V280" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M575 240H1150V280" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M410 335H500" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1150 390V520H900" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M700 390V470" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M220 390V650" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M410 695H500" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="110" width="310" height="90" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="44" y="137" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Browser / public files</text>
+<text x="44" y="161" font-family="Arial" font-size="13" fill="#334155">index.html + css/style.css</text>
+<text x="44" y="182" font-family="Arial" font-size="13" fill="#334155">js/app.js → HTTP requests</text>
+<rect x="420" y="110" width="310" height="90" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="434" y="137" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">server.js</text>
+<text x="434" y="161" font-family="Arial" font-size="13" fill="#334155">Express, JSON body parser</text>
+<text x="434" y="182" font-family="Arial" font-size="13" fill="#334155">static files, /api + invoice routes</text>
+<rect x="810" y="110" width="500" height="90" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="824" y="137" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Configuration</text>
+<text x="824" y="161" font-family="Arial" font-size="13" fill="#334155">config.js: shop, tax, coupons, port</text>
+<text x="824" y="182" font-family="Arial" font-size="13" fill="#334155">Used by server, tax, coupons, inventory, invoice, reports route</text>
+<rect x="30" y="280" width="380" height="110" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+<text x="44" y="307" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">API routers</text>
+<text x="44" y="331" font-family="Arial" font-size="13" fill="#334155">products → inventory, tax, coupons</text>
+<text x="44" y="352" font-family="Arial" font-size="13" fill="#334155">orders → inventory, pricing, coupons, orders, ledger</text>
+<text x="44" y="373" font-family="Arial" font-size="13" fill="#334155">customers (T2) → ledger; reports → reports, pricing, coupons</text>
+<rect x="500" y="280" width="400" height="110" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+<text x="514" y="307" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Domain modules</text>
+<text x="514" y="331" font-family="Arial" font-size="13" fill="#334155">orders.js (T2/T3) → dates, inventory, ledger</text>
+<text x="514" y="352" font-family="Arial" font-size="13" fill="#334155">reports.js → inventory, ledger, invoice</text>
+<text x="514" y="373" font-family="Arial" font-size="13" fill="#334155">inventory.js (T3); ledger.js (T2) → dates.js (T2)</text>
+<rect x="990" y="280" width="320" height="110" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+<text x="1004" y="307" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Printable invoice</text>
+<text x="1004" y="331" font-family="Arial" font-size="13" fill="#334155">server → orders.get + invoice.render</text>
+<text x="1004" y="352" font-family="Arial" font-size="13" fill="#334155">invoice.js (T1) → pricing.js</text>
+<text x="1004" y="373" font-family="Arial" font-size="13" fill="#334155">HTML totals and line rows</text>
+<rect x="500" y="470" width="400" height="100" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="514" y="497" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Calculation modules</text>
+<text x="514" y="521" font-family="Arial" font-size="13" fill="#334155">pricing.js → tax.js + coupons.js</text>
+<text x="514" y="542" font-family="Arial" font-size="13" fill="#334155">tax: item rate / HSN / fallback; CGST + SGST</text>
+<text x="514" y="563" font-family="Arial" font-size="13" fill="#334155">coupons: normalization, eligibility, discount caps</text>
+<rect x="30" y="650" width="380" height="90" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="44" y="677" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Persistence boundary</text>
+<text x="44" y="701" font-family="Arial" font-size="13" fill="#334155">All four routers + server invoice → store.js</text>
+<text x="44" y="722" font-family="Arial" font-size="13" fill="#334155">synchronous read / write; appendAudit</text>
+<rect x="500" y="650" width="400" height="90" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="514" y="677" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">data/db.json</text>
+<text x="514" y="701" font-family="Arial" font-size="13" fill="#334155">Products, orders, customers, settlements</text>
+<text x="514" y="722" font-family="Arial" font-size="13" fill="#334155">Audit history and next IDs</text>
+<text x="30" y="800" font-family="Arial" font-size="15" fill="#475569">Verified against source. Domain modules receive in-memory state; only store.js reads/writes persistent database files.</text></svg>

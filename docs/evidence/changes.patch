@@ -1,0 +1,217 @@
+--- before/lib\dates.js
++++ after/lib\dates.js
+@@ -9,27 +9,23 @@
+   return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear();
+ };
+ 
+-// Added for date-picker filtering (Vikram, Oct 2021)
+-// Accepts either DD/MM/YYYY or YYYY-MM-DD and normalizes for string comparison
++// Canonical YYYY-MM-DD keys sort chronologically for either accepted input format.
+ exports.normalizeDateKey = function (str) {
+   if (!str) return '';
+   var s = String(str).trim();
+-  if (s.indexOf('-') !== -1) {
+-    // HTML5 input[type="date"] sends YYYY-MM-DD; convert to DD/MM/YYYY to match db.json
+-    var p = s.split('-');
+-    if (p.length === 3) {
+-      return p[2] + '/' + p[1] + '/' + p[0];
+-    }
+-  }
+-  return s;
++  var iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
++  if (iso) return iso[1] + '-' + pad2(iso[2]) + '-' + pad2(iso[3]);
++  var display = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
++  if (display) return display[3] + '-' + pad2(display[2]) + '-' + pad2(display[1]);
++  return '';
+ };
+ 
+ exports.getFiscalYear = function (dateStr) {
+   var s = exports.normalizeDateKey(dateStr);
+-  var parts = s.split('/');
++  var parts = s.split('-');
+   if (parts.length !== 3) return 'FY21-22';
+   var month = parseInt(parts[1], 10);
+-  var year = parseInt(parts[2], 10);
++  var year = parseInt(parts[0], 10);
+   if (month >= 4) {
+     return 'FY' + String(year).slice(-2) + '-' + String(year + 1).slice(-2);
+   }
+--- before/lib\inventory.js
++++ after/lib\inventory.js
+@@ -25,8 +25,8 @@
+     if (!p) return { ok: false, msg: 'Unknown product ' + items[i].id };
+ 
+     var sellable = getSellableStock(p);
+-    // Keep safety buffer so wholesale reservations don't underflow
+-    if (items[i].qty >= sellable) {
++    // Wholesale reservations are already excluded from sellable stock.
++    if (items[i].qty > sellable) {
+       return {
+         ok: false,
+         msg: p.name + ' is out of stock (' + sellable + ' sellable available)'
+@@ -46,12 +46,12 @@
+   }
+ };
+ 
+-// Releases held units back to inventory
++// Reverse a committed order's physical stock deduction; preserve wholesale holds.
+ exports.release = function (products, items) {
+   for (var i = 0; i < items.length; i++) {
+-    var p = find(products, items[i].productId);
++    var p = find(products, items[i].id);
+     if (!p) continue;
+-    p.reserved = Math.max(0, (p.reserved || 0) - Number(items[i].qty));
++    p.stock = Number(p.stock || 0) + Number(items[i].qty);
+   }
+ };
+ 
+--- before/lib\invoice.js
++++ after/lib\invoice.js
+@@ -1,4 +1,5 @@
+ var config = require('../config');
++var pricing = require('./pricing');
+ 
+ function esc(s) {
+   return String(s == null ? '' : s)
+@@ -13,46 +14,28 @@
+ 
+ // added for the accountant, 2021-11 (Neha)
+ exports.computeInvoiceFigures = function (order) {
+-  var sub = 0;
+-  var tax = 0;
+-  var lineRows = [];
+-
+-  (order.items || []).forEach(function (it) {
+-    var line = it.price * it.qty;
+-    var rate = it.gstRate ? (it.gstRate / 100) : config.tax.defaultRate;
+-    var lineTax = line * rate;
+-    sub += line;
+-    tax += lineTax;
+-
+-    lineRows.push({
+-      name: it.name,
+-      sku: it.sku || '-',
+-      hsn: it.hsn || '-',
+-      qty: it.qty,
+-      price: it.price,
+-      gstPercent: Math.round(rate * 100),
+-      line: round2(line),
+-      lineTax: round2(lineTax)
+-    });
+-  });
+-
+-  var disc = 0;
+-  var c = config.coupons[order.coupon];
+-  if (c) {
+-    if (c.type === 'percent') disc = (sub + tax) * c.value / 100;
+-    else disc = c.value;
+-  }
+-
+-  var total = sub + tax - disc;
+-
++  var items = order.items || [];
++  var totals = pricing.computeTotals(items, order.coupon);
+   return {
+-    subtotal: round2(sub),
+-    discount: round2(disc),
+-    tax: round2(tax),
+-    cgst: round2(tax / 2),
+-    sgst: round2(tax - round2(tax / 2)),
+-    total: round2(total),
+-    rows: lineRows
++    subtotal: totals.subtotal,
++    discount: totals.discount,
++    tax: totals.tax,
++    cgst: totals.cgst,
++    sgst: totals.sgst,
++    total: totals.total,
++    rows: items.map(function (it, index) {
++      var line = totals.lines[index];
++      return {
++        name: it.name,
++        sku: it.sku || '-',
++        hsn: it.hsn || '-',
++        qty: it.qty,
++        price: Number(it.price),
++        gstPercent: line.gstPercent,
++        line: line.gross,
++        lineTax: line.tax
++      };
++    })
+   };
+ };
+ 
+--- before/lib\ledger.js
++++ after/lib\ledger.js
+@@ -63,12 +63,17 @@
+   var c = findCustomer(db, customerId);
+   if (!c) return { ok: false, error: 'Customer not found' };
+ 
+-  if (!amount || amount <= 0) {
++  if (typeof amount !== 'number' && typeof amount !== 'string') {
++    return { ok: false, error: 'Settlement amount must be a finite positive number' };
++  }
++  amount = Number(amount);
++  if (!Number.isFinite(amount) || amount <= 0 || round2(amount) <= 0) {
+     return { ok: false, error: 'Settlement amount must be greater than zero' };
+   }
+ 
+   // Update customer ledger totals
+-  c.totalSettled = c.totalSettled + amount;
++  amount = round2(amount);
++  c.totalSettled = round2(Number(c.totalSettled || 0) + amount);
+   c.balance = round2((c.openingBalance || 0) + (c.totalBilled || 0) - c.totalSettled);
+ 
+   var entry = {
+--- before/lib\orders.js
++++ after/lib\orders.js
+@@ -41,7 +41,7 @@
+   order.cancelledAt = dates.today();
+   order.cancelReason = reason || 'Cancelled by operator';
+ 
+-  // Return items to stock
++  // Restore committed physical units once (the cancelled-status guard is above).
+   inventory.release(db.products, order.items);
+ 
+   // If billed to customer khata, reverse the debit on their credit account
+@@ -89,6 +89,8 @@
+ 
+   // newest first
+   return list.sort(function (a, b) {
+-    return a.date < b.date ? 1 : -1;
++    var aKey = dates.normalizeDateKey(a.date);
++    var bKey = dates.normalizeDateKey(b.date);
++    return aKey < bKey ? 1 : (aKey > bKey ? -1 : 0);
+   });
+ };
+--- before/package.json
++++ after/package.json
+@@ -5,7 +5,7 @@
+   "main": "server.js",
+   "scripts": {
+     "start": "node server.js",
+-    "test": "echo \"Error: no test specified\" && exit 1"
++    "test": "node --test"
+   },
+   "author": "Rohit <rohit@shopledger.invalid>",
+   "license": "ISC",
+--- before/routes\customers.js
++++ after/routes\customers.js
+@@ -16,7 +16,7 @@
+   var db = store.read();
+   var body = req.body || {};
+ 
+-  // Pass amount directly from request payload
++  // Ledger validates and normalizes the submitted amount before mutation.
+   var result = ledger.recordSettlement(
+     db,
+     req.params.id,
+@@ -32,7 +32,7 @@
+   store.appendAudit(
+     db,
+     'KHATA_SETTLEMENT',
+-    result.customer.name + ' settled ₹' + body.amount + ' via ' + (body.mode || 'upi').toUpperCase()
++    result.customer.name + ' settled ₹' + result.settlement.amount + ' via ' + (body.mode || 'upi').toUpperCase()
+   );
+   store.write(db);
+ 
