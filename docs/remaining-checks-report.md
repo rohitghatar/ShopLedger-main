@@ -1,7 +1,9 @@
 # ShopLedger engineering review and remediation report
 
-**Verification date:** 10 December 2026 (Asia/Calcutta)  
-**Application:** `D:\Shop Ledger\ShopLedger-main`  
+**Verification date:** 10 December 2026 (Asia/Calcutta)
+
+**Application:** `D:\Shop Ledger\ShopLedger-main`
+
 **Disposition:** All 14 findings from this review are fixed in the local application source. No findings from this review remain open.
 
 ## Outcome
