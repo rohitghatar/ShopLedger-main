@@ -52,3 +52,10 @@
 - [ ] External submission: not performed; participant identity/sign-in and direction needed. Optional promotions/challenge excluded.
 
 Detailed results and evidence links: [workshop-report.md](workshop-report.md).
+
+## Subsequent remaining-checks review
+
+- [x] Complete specialist accounting/inventory, authentication/browser, persistence/CLI, API-boundary and dependency checks.
+- [x] Rerun the 80-test main regression suite and the 20-test additional review suite.
+- [x] Record 14 additional grouped issues with evidence and required fixes in [remaining-checks-report.md](remaining-checks-report.md).
+- [x] Repair all 14 newly discovered issues; final main suite passes 107 tests, plus disposable HTTP and native storage checks. See the report's repair verification section.

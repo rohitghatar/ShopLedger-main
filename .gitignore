@@ -2,3 +2,9 @@ node_modules/
 .DS_Store
 *.bak
 data/*.tmp.json
+data/users.json
+data/users.json.*
+data/db.json.bak
+data/db.json.lock
+data/db.json.tmp-*
+data/db.json.corrupt-*

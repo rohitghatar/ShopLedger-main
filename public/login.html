@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — ShopLedger</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="signin-wrap">
+    <section class="panel signin-panel">
+      <div class="brand-logo">SL</div>
+      <h1>Sign in to ShopLedger</h1>
+      <p class="panel-desc">Use the account provided by your shop administrator.</p>
+      <form id="signin-form">
+        <div class="form-group"><label for="username">Username</label><input id="username" name="username" autocomplete="username" maxlength="64" required autofocus></div>
+        <div class="form-group"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <div id="signin-message" role="alert"></div>
+        <button id="signin-button" class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+      <p class="field-hint">For account setup or a password reset, contact the administrator.</p>
+    </section>
+  </main>
+  <script src="/js/session.js" defer></script>
+  <script src="/js/login.js" defer></script>
+</body>
+</html>

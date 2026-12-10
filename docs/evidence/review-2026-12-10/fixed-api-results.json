@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/pricing/preview",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/pricing/preview",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders?from=2026-02-31",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders/999",
+      "status": 404,
+      "unchanged": true
+    },
+    {
+      "route": "/api/products?search[]=Rice",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/products?search[value]=Rice",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/products?category[]=Staples",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/pricing/preview",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/orders",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/customers/1/settle",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/customers/1/settle",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/customers/1/settle",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/customers/1/settle",
+      "status": 400,
+      "unchanged": true
+    },
+    {
+      "route": "/api/customers/1/settle",
+      "status": 400,
+      "unchanged": true
+    }
+  ],
+  "malformedJson": 400,
+  "oversizedBody": 413,
+  "checkoutRetry": true,
+  "settlementRetry": true,
+  "cancellation": true
+}

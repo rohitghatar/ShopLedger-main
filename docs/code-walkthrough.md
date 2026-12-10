@@ -1,5 +1,7 @@
 # ShopLedger code walkthrough
 
+This walkthrough records the original baseline reviewed before the repairs. For the current follow-up changes, see [workshop-report.md](workshop-report.md#follow-up-repairs) and [security-and-recovery.md](security-and-recovery.md).
+
 ShopLedger is a single-process Express app serving a plain HTML/CSS/JavaScript POS, order register, Khata ledger, inventory audit and GST reconciliation screen. It stores all state in one JSON file. No dependencies were installed and no server was started for this walkthrough.
 
 ## Verified module map

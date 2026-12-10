@@ -1,0 +1,98 @@
+{
+  "scope": "Checks only; synthetic in-memory fixtures; no shop database access or app changes",
+  "findings": [
+    {
+      "id": "ACCOUNTING-1",
+      "priority": "P2",
+      "title": "Line discount allocation has rounding drift",
+      "source": "lib/pricing.js:36-37,48-51",
+      "input": "Three distinct lines at 10.10 each, quantity 1, HSN 1006, WELCOME coupon",
+      "result": {
+        "cartDiscount": 1.52,
+        "sumLineDiscount": 1.53,
+        "cartTotal": 30.22,
+        "sumLineNet": 30.21
+      },
+      "fix": "Allocate discount in integer paise and distribute residual cents deterministically so line figures reconcile exactly."
+    },
+    {
+      "id": "ACCOUNTING-2",
+      "priority": "P2",
+      "title": "Reconciliation checks only total and tax",
+      "source": "lib/reports.js:72-73",
+      "result": {
+        "storedSubtotal": 200,
+        "storedDiscount": 100,
+        "invoiceSubtotal": 100,
+        "invoiceDiscount": 0,
+        "tax": 5,
+        "total": 105,
+        "reportedMatched": true
+      },
+      "fix": "Compare subtotal, discount, tax, grand total and line aggregate consistency, and expose the relevant variances."
+    },
+    {
+      "id": "ACCOUNTING-3",
+      "priority": "P1",
+      "title": "Settlement rounding overflow corrupts monetary data",
+      "source": "lib/ledger.js:108-117",
+      "input": {
+        "amount": "1e308",
+        "startingBilled": 1000,
+        "startingSettled": 0
+      },
+      "result": {
+        "accepted": true,
+        "roundedAmount": "Infinity",
+        "newTotalSettled": "Infinity",
+        "newBalance": "-Infinity",
+        "jsonPersistedAmounts": null
+      },
+      "fix": "Bound monetary values to safe integer paise and validate rounded amount, updated settled total and balance before any mutation."
+    },
+    {
+      "id": "ACCOUNTING-4",
+      "priority": "P2",
+      "title": "Catalog GST overrides disagree with checkout",
+      "source": "lib/cart.js:25-26; lib/tax.js:13-14; routes/products.js:22",
+      "input": {
+        "catalogPrice": 100,
+        "catalogHsn": "1006",
+        "catalogGstRate": 0
+      },
+      "result": {
+        "displayedGstPercent": 0,
+        "checkoutGstPercent": 5,
+        "checkoutTax": 5
+      },
+      "fix": "Carry the server-owned resolved GST rate into canonical cart lines; continue ignoring client-provided rate overrides."
+    },
+    {
+      "id": "ACCOUNTING-5",
+      "priority": "P2",
+      "title": "Inventory default threshold is inconsistent across screens",
+      "source": "routes/products.js:27; lib/inventory.js:70",
+      "input": {
+        "configuredDefault": 20,
+        "stock": 15,
+        "noProductOverride": true
+      },
+      "result": {
+        "dashboardLowStockCount": 1,
+        "productAuditThreshold": 10,
+        "productAuditHealth": "Healthy"
+      },
+      "fix": "Use one shared effective reorder-level helper in inventory summaries and product responses."
+    }
+  ],
+  "passed": [
+    "Combined exact-stock order, preserved wholesale holds, one-time cancellation restock and Khata reversal",
+    "Configured coupon normalization, eligibility minimums, caps and inactive/expired flag",
+    "CGST/SGST split totals, mixed configured slabs, cancelled-order revenue exclusion, order status counts"
+  ],
+  "limits": [
+    "GST checks follow configured app rules, not current tax-law compliance.",
+    "Historical invoices lacking saved pricing snapshots remain a documented limitation.",
+    "Whether pending orders should count as revenue, and whether reorderLevel zero disables alerts, are business-policy questions rather than additional confirmed defects."
+  ]
+}

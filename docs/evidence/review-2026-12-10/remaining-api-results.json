@@ -1,0 +1,160 @@
+{
+  "cases": [
+    {
+      "name": "missing cart rejected",
+      "status": 400,
+      "changed": false,
+      "writes": 0,
+      "error": "Items must be an array"
+    },
+    {
+      "name": "null item rejected",
+      "status": 400,
+      "changed": false,
+      "writes": 0,
+      "error": "Each item must include a product ID and quantity"
+    },
+    {
+      "name": "zero quantity rejected",
+      "status": 400,
+      "changed": false,
+      "writes": 0,
+      "error": "Quantity must be a positive whole number for Rice"
+    },
+    {
+      "name": "fractional quantity rejected",
+      "status": 400,
+      "changed": false,
+      "writes": 0,
+      "error": "Quantity must be a positive whole number for Rice"
+    },
+    {
+      "name": "unknown product rejected",
+      "status": 400,
+      "changed": false,
+      "writes": 0,
+      "error": "Unknown product ID 999"
+    },
+    {
+      "name": "invalid order payment rejected",
+      "status": 400,
+      "changed": false,
+      "writes": 0,
+      "error": "Payment mode must be cash, upi or khata"
+    },
+    {
+      "name": "invalid date rejected",
+      "status": 400,
+      "changed": false,
+      "writes": 0,
+      "error": "From date must be a valid date in YYYY-MM-DD or DD/MM/YYYY format"
+    },
+    {
+      "name": "unknown order reads safely",
+      "status": 404,
+      "changed": false,
+      "writes": 0,
+      "error": "Order not found"
+    },
+    {
+      "name": "array product search causes 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "object product search causes 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "array product category causes 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "object coupon causes preview 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "object coupon causes checkout 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "object customer ID causes 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "unknown customer ID is stored on cash order",
+      "status": 201,
+      "changed": true,
+      "writes": 1
+    },
+    {
+      "name": "nonnumeric customer ID is silently discarded",
+      "status": 201,
+      "changed": true,
+      "writes": 1
+    },
+    {
+      "name": "array customer ID is coerced to a registered account",
+      "status": 201,
+      "changed": true,
+      "writes": 1
+    },
+    {
+      "name": "numeric settlement mode causes 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "object settlement mode causes 500",
+      "status": 500,
+      "changed": false,
+      "writes": 0,
+      "error": "The request could not be completed. Retry safely or contact the administrator."
+    },
+    {
+      "name": "unsupported settlement mode is saved",
+      "status": 201,
+      "changed": true,
+      "writes": 1
+    },
+    {
+      "name": "object settlement note is saved",
+      "status": 201,
+      "changed": true,
+      "writes": 1,
+      "receiptRendering": "TypeError"
+    }
+  ],
+  "malformedJson": 400,
+  "oversizedBody": 413,
+  "serverStillResponds": true,
+  "errors": [
+    "ShopLedger request failed: TypeError",
+    "ShopLedger request failed: TypeError",
+    "ShopLedger request failed: TypeError",
+    "ShopLedger request failed: TypeError",
+    "ShopLedger request failed: TypeError",
+    "ShopLedger request failed: TypeError",
+    "ShopLedger request failed: TypeError",
+    "ShopLedger request failed: TypeError"
+  ]
+}

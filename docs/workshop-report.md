@@ -1,6 +1,10 @@
 # ShopLedger workshop repair report
 
-Completed local repair and verification on 9 December 2026 (Asia/Calcutta). Project commands ran in `D:\Shop Ledger\ShopLedger-main`. The desktop workspace remains its parent folder, `D:\Shop Ledger`.
+Initial workshop repairs were verified on 9 December 2026; the subsequent review and remediation were completed on 10 December 2026 (Asia/Calcutta). Project commands ran in `D:\Shop Ledger\ShopLedger-main`.
+
+**Current status:** All 14 findings from the subsequent review are fixed. The final application suite passes **107 tests with zero failures**, and disposable HTTP and native persistence checks pass. The original shop database remains unchanged. See the [engineering review and remediation report](remaining-checks-report.md) for the final findings register, verification evidence, compatibility notes and operational limits.
+
+The ticket results and 19-test verification record below describe the initial workshop repair stage. They are retained as historical evidence; the linked engineering report records the final verification state.
 
 ## Results
 
@@ -60,6 +64,18 @@ Characterization: 4/4 passed. Regressions produced 3 failures and 3 passes. Afte
 
 ## Review limits and remaining external steps
 
-Historical data was not repaired or rewritten. Existing duplicate-line quantity validation, permissive order status input, authentication, browser escaping, configuration snapshots and atomic database persistence remain separate work; see the code walkthrough. Invoice consistency follows this app's checkout rules and is not a review of current tax law. Equal-date orders preserve stored sequence because there is no time-of-day field.
+Historical data was not repaired or rewritten. The initial review identified duplicate-line validation, order status validation, authentication, browser escaping, historical pricing snapshots and atomic persistence as follow-up work. These are now addressed by the follow-up repairs below. Invoice consistency follows this app's checkout rules and is not a review of current tax law. Equal-date orders preserve stored sequence because there is no time-of-day field.
 
 Reviewed the [workshop slides](https://codex-workshop-jayan.radiantbuffalo1.chatgpt.site/): activation submission is required for certificate eligibility, and the guide says its Google Form requires sign-in; participant fields beyond sign-in are marked unverified. The local activation evidence is ready. The actual form has not been opened, filled or submitted, and no certificate or prize eligibility is claimed. Participant details and the user's direction are required before external submission. Promotion, payment and the one-month challenge are separate from these repairs.
+
+## Follow-up repairs
+
+The subsequent remaining-checks review and repairs are complete: **all 14 additional grouped issues are fixed and the final main suite passes 107 tests**. Disposable HTTP and native persistence checks also pass. See [remaining-checks-report.md](remaining-checks-report.md) for the original findings, implemented repairs and preservation evidence.
+
+The main app now includes combined duplicate-item stock checks, status/payment validation, shared cart validation, valid calendar-date filtering, historical pricing snapshots for new orders, checkout and settlement retry protection, administrator/cashier sign-in, CSRF protection, safe HTML rendering, and protected database persistence.
+
+The final main suite passes **80 tests**. Separate disposable HTTP checks cover anonymous denial, sign-in, role permissions, CSRF, checkout/cancellation, payment retries, invoice rendering, administrator export and credit-limit boundaries. Browser-state tests additionally cover logout across tabs, late-response rejection, account switching, history restoration, invoice-tab privacy and invalid-limit display. Credit limits now consistently use ₹5,000 for missing/null settings, preserve explicit zero, normalize valid monetary values, and reject invalid settings. Native filesystem checks in a disposable directory verify competing processes, interrupted writes, backup recovery, and active/stale lock handling. These native checks never use the original shop database as a fixture.
+
+Original database SHA256 remains `5EB8A81A552CA87E4D0A1A5C78AE0312AF93E45CB70F490470A761460C141B09`; its only original data file is still `data/db.json`. No real accounts, database backup/lock, dependency installation or package lock were created in this project during verification.
+
+Account setup, permissions and recovery procedures are documented in [security-and-recovery.md](security-and-recovery.md). A real administrator must choose a password with the local account setup command before using the main app. The running verification demo has separate temporary accounts and synthetic persistent data outside this project. Historical orders without original pricing snapshots retain a visible limitation notice, and backup recovery can require reconciling activity newer than the last-good backup.

@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "user": "node scripts/manage-users.js",
+    "recover": "node scripts/recover-db.js"
   },
   "author": "Rohit <rohit@shopledger.invalid>",
   "license": "ISC",

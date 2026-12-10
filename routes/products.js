@@ -7,9 +7,13 @@ var coupons = require('../lib/coupons');
 var router = express.Router();
 
 router.get('/products', function (req, res) {
-  var db = store.read();
+  if ((req.query.search !== undefined && typeof req.query.search !== 'string') ||
+      (req.query.category !== undefined && typeof req.query.category !== 'string')) {
+    return res.status(400).json({ error: 'Search and category must be strings' });
+  }
   var category = req.query.category;
   var search = (req.query.search || '').toLowerCase().trim();
+  var db = store.read();
 
   var list = (db.products || []).map(function (p) {
     return {
@@ -24,7 +28,7 @@ router.get('/products', function (req, res) {
       stock: p.stock,
       reserved: p.reserved || 0,
       sellable: inventory.getSellableStock(p),
-      reorderLevel: p.reorderLevel || 10
+      reorderLevel: inventory.getReorderLevel(p)
     };
   });
 

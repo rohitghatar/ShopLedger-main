@@ -1,0 +1,38 @@
+{
+  "scope": "Persistence, backups/recovery, sequence integrity and account-maintenance CLI",
+  "command": "node --test .workshop-verification/remaining-persistence.test.cjs",
+  "tests": {"passed": 5, "failed": 0, "meaning": "Two characterization tests confirm existing defects; three tests verify safeguards."},
+  "findings": [
+    {
+      "id": "PERSIST-1",
+      "priority": "medium",
+      "title": "Sequence counters are not checked against existing record IDs",
+      "sources": ["lib/store.js:19", "lib/orders.js:7", "lib/orders.js:39", "lib/ledger.js:120"],
+      "precondition": "A stored or imported database contains a stale nextOrderId or nextSettlementId that is still a positive safe integer.",
+      "reproduction": "A synthetic database with existing order ID 9 and nextOrderId 9, plus existing settlement ID 7 and nextSettlementId 7, passes store.read and store.write. Creating another order/payment produces duplicate IDs 9 and 7. orders.get(newOrder.id) returns the older order.",
+      "impact": "Invoices and cancellation addressed by order ID may resolve the wrong record; settlement receipt IDs cease to be unique.",
+      "needed_fix": "Validate record ID uniqueness and require sequences to exceed existing maximum IDs on primary and backup load; fail closed or use an explicit reviewed repair procedure, not silent ID rewriting."
+    },
+    {
+      "id": "PERSIST-2",
+      "priority": "medium",
+      "title": "Nested malformed records are accepted as valid database/backup contents",
+      "sources": ["lib/store.js:12", "lib/store.js:43", "lib/store.js:100", "lib/store.js:134"],
+      "precondition": "Stored/imported data is syntactically valid JSON with correct top-level arrays and counters, but a nested record is malformed.",
+      "reproduction": "A synthetic primary with orders:[null] and a functional empty-orders backup is accepted without recovery. orders.get throws TypeError. An ordinary audit save overwrites the good backup with the malformed primary. After the primary is made syntactically invalid, recovery restores orders:[null] and domain operations still fail.",
+      "impact": "Recovery can label a nonfunctional database last-good and discard a functional prior backup; affected routes return server errors instead of cleanly rejecting invalid data.",
+      "needed_fix": "Validate nested record shapes and critical fields before accepting a primary, replacing a backup or restoring one; preserve invalid data as evidence and fail closed when no functional backup is available."
+    }
+  ],
+  "passing_checks": [
+    "Failed backup replacement preserves both existing primary and backup, removes its temporary file and releases its lock.",
+    "Account CLI refuses to disable the last active administrator, preserves account bytes and releases its maintenance lock.",
+    "Account CLI successfully disables one administrator when another valid active administrator remains."
+  ],
+  "documented_limits_not_counted_as_new_defects": [
+    "Restoring the one-generation last-good backup can roll back the newest committed transaction and its idempotency metadata; current documentation explicitly requires reconciliation.",
+    "Unknown/incomplete locks and account-management lock recovery require offline operator inspection; live/PID-reused processes are conservatively treated as active.",
+    "Power-loss durability still depends on the filesystem and hardware; no claim of a native hardware power-cut test is made."
+  ],
+  "preservation": "Only new verification scripts/results were written. Every test uses an in-memory filesystem or synthetic in-memory account data; no original shop database, backup, users file or lock was read as a fixture or modified."
+}

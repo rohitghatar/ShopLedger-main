@@ -19,6 +19,9 @@
         </div>
       </div>
       <div class="topbar-meta">
+        <span class="meta-chip" id="signed-in-user"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="sign-out">Sign out</button>
+        <span id="session-message" role="alert"></span>
         <span class="meta-chip" id="shop-gstin">GSTIN: 27AAAAA0000A1Z5</span>
         <button class="alert-chip" id="recon-alert-btn" title="View Accountant Invoice Reconciliation">
           <span class="dot"></span>
@@ -235,6 +238,7 @@
           </div>
         </div>
 
+        <div id="orders-filter-msg" role="alert"></div>
         <div id="orders-action-msg"></div>
 
         <div class="table-wrap">
@@ -293,7 +297,7 @@
           </div>
         </div>
 
-        <aside class="panel">
+        <aside class="panel" id="settlement-entry" hidden>
           <div class="panel-header">
             <div>
               <h2 class="panel-title">Record Khata Settlement</h2>
@@ -403,6 +407,7 @@
     </section>
   </main>
 
+  <script src="js/session.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
