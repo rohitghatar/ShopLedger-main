@@ -11,6 +11,7 @@
     <section class="panel signin-panel">
       <div class="brand-logo">SL</div>
       <h1>Sign in to ShopLedger</h1>
+      <p id="demo-notice" class="panel-desc" hidden>Shared demonstration with sample data. Changes may reset after restarts or redeploys. Do not enter real customer or payment information.</p>
       <p class="panel-desc">Use the account provided by your shop administrator.</p>
       <form id="signin-form">
         <div class="form-group"><label for="username">Username</label><input id="username" name="username" autocomplete="username" maxlength="64" required autofocus></div>
@@ -22,6 +23,7 @@
     </section>
   </main>
   <script src="/js/session.js" defer></script>
+  <script src="/js/deployment.js" defer></script>
   <script src="/js/login.js" defer></script>
 </body>
 </html>

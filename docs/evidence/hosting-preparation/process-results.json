@@ -1,0 +1,10 @@
+{
+  "firstBoot": true,
+  "secretHashed": true,
+  "checkoutSaved": true,
+  "restartPreservesExistingFiles": true,
+  "oldSessionRevoked": true,
+  "retryDoesNotDuplicate": true,
+  "sourceSeedUnchanged": true,
+  "scope": "Native process boot/restart on Windows with newly generated synthetic data only. Render filesystem reset is platform behavior, not simulated here."
+}

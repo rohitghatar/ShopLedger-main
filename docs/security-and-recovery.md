@@ -40,6 +40,8 @@ Password derivation uses Node's scrypt with a unique random salt and parameters 
 
 The server binds to `127.0.0.1` by default. For remote deployment, use HTTPS. Only enable `SHOPLEDGER_TRUST_PROXY=1` when an HTTPS reverse proxy runs on loopback; configure its forwarded client IP and protocol correctly, and set `SHOPLEDGER_PUBLIC_ORIGIN` to the complete public HTTPS origin. `HOST` controls the listen address. Do not expose the local HTTP service directly. `SHOPLEDGER_USERS_FILE` can select another protected accounts file.
 
+The free Render demonstration has a separate [deployment configuration](public-deployment.md). It uses explicit Render ingress mode and a disposable `SHOPLEDGER_DATA_DIR`; the bundled database and local accounts are not overwritten. This demo can lose activity on spin-down, restart or redeploy. Keep real business records in a persistent installation.
+
 ## Credit limits
 
 The customer ledger and Khata checkout use the same normalized credit limit. A missing or null limit uses the existing ₹5,000 default. Numeric zero and string `"0"` both mean no positive outstanding credit balance; existing prepaid funds can still be used up to that boundary. Valid numeric strings are accepted and limits are rounded to two decimal places. Negative, blank, non-numeric, non-finite or excessively large settings display as “Invalid limit” and block new credit billing until corrected. Cash and UPI orders are unaffected by the credit limit. Existing account records are not rewritten by this normalization.

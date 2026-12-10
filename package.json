@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "start:hosted": "node scripts/start-hosted.js",
     "test": "node --test",
     "user": "node scripts/manage-users.js",
     "recover": "node scripts/recover-db.js"

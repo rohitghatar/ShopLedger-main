@@ -17,19 +17,25 @@ function createApp(options) {
   options = options || {};
   var app = express();
   var access = auth.create(options.auth);
+  var web = require('./lib/hosting').webOptions(options.env || process.env);
   app.disable('x-powered-by');
-  if (process.env.SHOPLEDGER_TRUST_PROXY === '1') app.set('trust proxy', 'loopback');
+  if (web.trustProxy) app.set('trust proxy', web.trustProxy);
   app.use(function (req, res, next) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    next();
+  });
+  // Liveness only: no shop data, accounts or environment values are returned.
+  app.get('/healthz', function (req, res) { res.json({ok: true}); });
+  app.use(function (req, res, next) {
     var host;
     try { host = new URL('http://' + req.get('host')).hostname; }
     catch (error) { return res.status(400).json({ error: 'Invalid application host' }); }
     var allowed = ['localhost', '127.0.0.1', '[::1]'];
-    if (process.env.SHOPLEDGER_PUBLIC_ORIGIN) allowed.push(new URL(process.env.SHOPLEDGER_PUBLIC_ORIGIN).hostname);
+    if (web.publicOrigin) allowed.push(new URL(web.publicOrigin).hostname);
     if (allowed.indexOf(host.toLowerCase()) === -1) return res.status(403).json({ error: 'This host is not configured for ShopLedger' });
     if (!req.secure && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].indexOf(req.ip) === -1) {
       return res.status(403).json({ error: 'Use HTTPS for remote access' });
@@ -40,6 +46,8 @@ function createApp(options) {
   app.get('/login', function (req, res) { res.sendFile(path.join(__dirname, 'public', 'login.html')); });
   app.get('/js/login.js', function (req, res) { res.sendFile(path.join(__dirname, 'public', 'js', 'login.js')); });
   app.get('/js/session.js', function (req, res) { res.sendFile(path.join(__dirname, 'public', 'js', 'session.js')); });
+  app.get('/js/deployment.js', function (req, res) { res.sendFile(path.join(__dirname, 'public', 'js', 'deployment.js')); });
+  app.get('/api/deployment', function (req, res) { res.json({demo: web.demo}); });
   app.get('/css/style.css', function (req, res) { res.sendFile(path.join(__dirname, 'public', 'css', 'style.css')); });
   app.post('/api/auth/login', access.login);
   app.get('/api/auth/session', access.protect, access.session);

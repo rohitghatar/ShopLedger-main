@@ -6,6 +6,8 @@ Initial workshop repairs were verified on 9 December 2026; the subsequent review
 
 The ticket results and 19-test verification record below describe the initial workshop repair stage. They are retained as historical evidence; the linked engineering report records the final verification state.
 
+Subsequent [public demo preparation](public-deployment.md) adds seven hosting tests, bringing the current suite to **114 passing tests**. Hosting configuration is prepared; an actual public deployment remains pending.
+
 ## Results
 
 | Check | Before | After |

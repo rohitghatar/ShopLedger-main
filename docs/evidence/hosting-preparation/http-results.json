@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "name": "health exposes only liveness",
+      "passed": true
+    },
+    {
+      "name": "anonymous shop API remains denied",
+      "passed": true
+    },
+    {
+      "name": "public demo metadata contains no account or secret",
+      "passed": true
+    },
+    {
+      "name": "unconfigured hosts are rejected",
+      "passed": true
+    },
+    {
+      "name": "remote plain HTTP is rejected",
+      "passed": true
+    },
+    {
+      "name": "login and reset notice assets are available over the proxy",
+      "passed": true
+    },
+    {
+      "name": "cross-origin login is rejected",
+      "passed": true
+    },
+    {
+      "name": "HTTPS login sets Secure HttpOnly SameSite cookie",
+      "passed": true
+    },
+    {
+      "name": "authenticated catalog works",
+      "passed": true
+    },
+    {
+      "name": "missing CSRF still blocks writes",
+      "passed": true
+    },
+    {
+      "name": "checkout and invoice work behind HTTPS proxy",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "scope": "Disposable source copy; synthetic in-memory data and credentials; simulated Render ingress headers"
+}

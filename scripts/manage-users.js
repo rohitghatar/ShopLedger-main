@@ -1,10 +1,9 @@
 var fs = require('fs');
-var path = require('path');
 var crypto = require('node:crypto');
 var readline = require('node:readline');
 var Writable = require('node:stream').Writable;
 var passwords = require('../lib/passwords');
-var file = process.env.SHOPLEDGER_USERS_FILE || path.join(__dirname, '..', 'data', 'users.json');
+var file = require('../lib/paths').resolve().users;
 
 function promptPassword(label) {
   if (!process.stdin.isTTY) return Promise.reject(new Error('Run account setup in an interactive terminal; passwords are never accepted as command-line arguments'));

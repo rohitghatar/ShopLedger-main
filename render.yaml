@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: shopledger-demo
+    runtime: node
+    plan: free
+    region: singapore
+    numInstances: 1
+    buildCommand: npm install --omit=dev --ignore-scripts --no-package-lock
+    startCommand: npm run start:hosted
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: 0.0.0.0
+      - key: SHOPLEDGER_HOSTED_DEMO
+        value: "1"
+      - key: SHOPLEDGER_TRUST_PROXY
+        value: render
+      - key: SHOPLEDGER_DATA_DIR
+        value: /tmp/shopledger-demo
+      - key: SHOPLEDGER_ADMIN_USERNAME
+        value: demo-admin
+      - key: SHOPLEDGER_ADMIN_PASSWORD
+        sync: false

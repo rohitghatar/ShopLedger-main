@@ -8,6 +8,8 @@
 
 ## Outcome
 
+Subsequent public-hosting preparation adds seven tests, bringing the current suite to **114 passing tests**. See [public-deployment.md](public-deployment.md) for that verification. The 107-test figures below record the completed remediation round.
+
 The review identified two high-priority defects and twelve correctness or resilience defects across payments, authentication, pricing, browser state and database recovery. Repairs are implemented and covered by regression tests. The final application suite passes **107 tests with zero failures**, up from 80 tests before this repair round.
 
 Separate verification exercised 22 HTTP rejection cases, normal billing and payment flows, retry behavior, cancellation, competing filesystem writers, interrupted saves and backup recovery. These checks passed. The original shop database remains byte-for-byte unchanged.
